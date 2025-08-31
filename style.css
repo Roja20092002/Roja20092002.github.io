@@ -1,0 +1,565 @@
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* Navbar */
+.navbar {
+  background: var(--navbar-bg);
+  position: fixed;          /* works with Bootstrap's .fixed-top too */
+  top: 0; left: 0; right: 0;
+  transition: transform .3s ease, background .3s ease;
+  will-change: transform;
+  z-index: 1030;
+
+}
+
+/* Hidden state */
+.navbar.navbar--hidden {
+  transform: translateY(-110%);
+}
+.navbar .nav-link.active {
+  font-weight: bold;
+  border-bottom: 2px solid var(--accent);
+}
+
+/* Section Styling */
+.section {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 2rem;
+}
+
+/* Hero background with bottom fade */
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+#home {
+  min-height: 100dvh;        /* full viewport height (respects mobile browser UI) */
+  height: 100dvh;            /* ensures full cover even if content is short */
+  position: relative;
+  display: block;
+  overflow: hidden;
+
+  /* Background image */
+  background-image: url("bg2.jpg");
+  background-repeat: no-repeat;
+  background-position: center -3%;  /* your 20% upward shift ≈ -10% tweak */
+  background-size: cover;             /* <-- makes it cover the screen */
+
+}
+
+
+/* Bottom fade into the page background (uses your CSS variable if present) */
+#home::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 28vh; /* adjust fade depth */
+  pointer-events: none;
+  z-index: 1; /* put fade above image but below text */
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0) 0%,
+    var(--bg, #fff) 100%
+  );
+}
+
+/* Bottom-right text */
+#home .home-text {
+  position: absolute;
+  right: 100px;
+  bottom: 120px;
+  text-align: right;
+  z-index: 2; /* keep text above the fade */
+
+}
+
+/* H1: fade in */
+#home .home-text h1 {
+  color: #012c4c;
+  text-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  font-size: 70px;
+  padding-bottom: 15px;
+
+  opacity: 0;
+  animation: fadeIn 2.0s ease-out forwards;
+}
+
+
+#home .home-text p {
+  color: #020202;
+  font-size: 25px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.1);
+
+  display: inline-block;
+  white-space: nowrap;     /* keep on one line; use 'normal' for wrapping */
+  overflow: hidden;
+
+ opacity: 0;
+  animation: fadeIn 2.0s ease-out forwards;
+}
+
+/* Keyframes */
+@keyframes fadeIn { from {opacity:0} to {opacity:1} }
+@keyframes fadeInOpacity { to { opacity: 1 } }
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  #home .home-text h1 { animation: none; opacity: 1; }
+  #home .home-text p  { animation: none; opacity: 1; width: auto; border-right: none; }
+}
+
+
+/* Color Palette */
+:root {
+  --bg: #f5f7fa;
+  --text: #1c1c1c;
+  --navbar-bg: rgba(0, 119, 182, 0.8);
+  --accent: #ff6b6b;
+}
+
+body.dark {
+  --bg: #0d1b2a;
+  --text: #e0e1dd;
+  --navbar-bg: #1b263b;
+  --accent: #ffb703;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- About Section ---------- */
+#about {
+  background-color: #f5f7fa; /* section background */
+  padding: 60px 20px;
+}
+
+/* Title inside paragraph block */
+.section-title {
+  font-size: 40px;
+  color: #333;
+  margin-bottom: 60px;
+  text-align: left;
+  display: inline-block;
+  border-bottom: 3px solid rgb(0, 102, 255);
+  padding-bottom: 6px;
+
+}
+
+/* Flexbox container */
+.about-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;   /* ⬅️ bigger than before */
+  width: 95%;          /* takes more horizontal space */
+  min-height: 600px;
+  margin: auto;
+  gap: 80px;           /* more gap between photo & text */
+  padding: 80px 60px 60px;      /* bigger padding inside */
+  text-align: left;
+  background-color: #b3dee2;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  flex-wrap: wrap;  /* ✅ allows content to wrap if needed */
+  border: 2px solid #22a7b1;  /* light gray border */
+}
+/* 🔥 Hover effect */
+.about-container:hover {
+  background-color: #a1d6db;   /* slightly darker background */
+  box-shadow: 0 12px 30px rgba(0,0,0,0.2); /* stronger shadow */
+  transform: scale(1.02);      /* subtle zoom */
+}
+
+/* Profile Photo with 3D effect */
+.about-image img {
+  width: 300px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.25);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.about-image img:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+
+.about-text {
+  flex: 1;                 /* takes remaining space dynamically */
+  max-width: 700px;        /* works fine on large screens */
+  word-wrap: break-word;   /* forces long words to wrap */
+  overflow-wrap: break-word;
+}
+
+.about-text p {
+  font-size: 20px;
+  line-height: 2;
+  color: #555;
+  margin-bottom: 50px;
+}
+
+/* Add transitions for smooth theme switching */
+#about,
+.about-container,
+.about-text p,
+.section-title,
+.about-image img {
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+
+/* ---------- Scroll Animation (Reusable) ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s ease-out;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ------------ Projects Container ------------------ */
+
+.projects-title {
+  font-size: 40px;
+  color: #333;
+  margin-bottom: 60px;
+  text-align: center;
+  border-bottom: 3px solid #0066ff;
+  display: inline-block;
+  padding-bottom: 8px;
+}
+
+.projects-container {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;   /* equal heights in a row */
+  flex-wrap: wrap;
+  gap: 60px;
+  margin: 30px auto;
+  max-width: 1200px;
+  padding: 0 20px;
+}
+/* Assign different colors */
+.project-card:nth-child(1) .card-front {
+  background-color: rgba(129, 152, 255, 0.58);
+  border: 2px solid rgba(129, 152, 255, 0.9);
+}
+.project-card:nth-child(1) .card-back {
+  background-color: rgba(129, 152, 255, 0.58);
+  border: 3px solid rgba(129, 152, 255, 0.9);
+}
+
+.project-card:nth-child(2) .card-front {
+  background-color: rgba(140, 213, 161, 0.52);
+  border: 2px solid rgba(140, 213, 161, 0.9);
+}
+.project-card:nth-child(2) .card-back {
+  background-color: rgba(140, 213, 161, 0.52);
+  border: 3px solid rgba(140, 213, 161, 0.9);
+}
+
+.project-card:nth-child(3) .card-front {
+  background-color: rgba(246, 158, 57, 0.78);
+  border: 2px solid #efa772;
+}
+.project-card:nth-child(3) .card-back {
+  background-color: rgba(246, 158, 57, 0.78);
+  border: 3px solid #efa772;
+}
+
+/* Project Card (flip container) */
+.project-card {
+  flex: 1 1 300px;        /* base width ~300px, can grow/shrink */
+  max-width: 350px;
+  height: 400px;          /* fixed box so faces don't push layout */
+  perspective: 1000px;    /* enable 3D flip */
+  cursor: pointer;
+
+  /* reveal-on-scroll initial state */
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.project-card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger (optional) */
+.project-card:nth-child(1){ transition-delay:.1s; }
+.project-card:nth-child(2){ transition-delay:.3s; }
+.project-card:nth-child(3){ transition-delay:.5s; }
+
+/* Inner wrapper for flip */
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  border-radius: 12px;
+
+  /* extra safety for 3D stacking/paint */
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.project-card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+/* Card faces */
+.card-front,
+.card-back {
+  position: absolute;
+  inset: 0;                         /* <-- pin to the card box */
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden; /* Safari fix */
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+}
+
+/* Front side */
+.card-front { transform: rotateY(0); z-index: 2; }
+.card-front img {
+  display: block;                   /* remove baseline gap */
+  width: 100%;
+  height: 90%;                      /* image fills top portion */
+  object-fit: cover;
+}
+.card-front h3 {
+  margin: 50px;
+  font-size: 18px;
+  color: #222;
+  text-align: center;
+}
+
+/* Back side */
+.card-back {
+  transform: rotateY(180deg);
+  padding: 45px;
+  justify-content: center;
+}
+
+.card-back p{
+  text-align: justify;
+}
+
+/* Research paper Button */
+.btn-outline {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 8px 14px;
+  border: 2px solid rgba(121, 143, 250, 0.94);
+  background: transparent;
+  color: #0048ff;
+  text-decoration: none;
+  font-size: 14px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-outline:hover {
+  background: rgba(206, 222, 239, 0.47);
+  color: #0048ff;
+}
+
+/* ---------- Contact ---------- */
+.contact-icons {
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+}
+
+.contact-icons a {
+  font-size: 40px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+
+.contact-icons a:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 0 rgba(0,0,0,0.2);
+}
+
+/* ---------- Back to Top Button ------------ */
+#backToTop {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  display: none;
+  border-radius: 50%;
+  padding: 10px 14px;
+  z-index: 1000;
+  transition: transform 0.3s ease;
+}
+
+#backToTop:hover {
+  transform: scale(1.1);
+}
+
+/* -------------🌙 Dark Mode Styles ------------------ */
+
+body.dark #about {
+  background-color: #0d1b2a; /* dark background */
+}
+
+body.dark .about-container {
+  background-color: #1b263b; /* lighter shade of dark background */
+  color: #e0e1dd;
+  border: 2px solid #415a77;  /* subtle bluish gray */
+
+}
+
+body.dark .about-text p {
+  color: #cfd2d6;
+}
+
+body.dark .section-title {
+  color: #e0e1dd;
+  border-bottom: 3px solid #4cc9f0;
+  padding-bottom: 6px;
+}
+
+body.dark .projects-title {
+  color: #e0e1dd;
+  border-bottom: 3px solid #4cc9f0;
+}
+
+body.dark .about-container:hover {
+  background-color: #243447;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+}
+
+body.dark .about-image img {
+  box-shadow: 0 8px 20px rgba(255, 255, 255, 0.15);
+}
+
+body.dark .card-front h3{
+  color: #e5e8ec;
+}
+
+body.dark .card-back p{
+  color: #ffffff;
+}
+
+ body.dark .btn-outline {
+   color: rgb(176, 244, 244);
+ }
+
+
+
+/* ------------- 📱 Responsive ------------ */
+@media (max-width: 768px) {
+  .about-container {
+    flex-direction: column;
+    text-align: center;
+     gap: 40px;           /* smaller gap */
+    padding: 70px 30px 30px; /* dial back on phones */
+    min-height: 480px;
+  }
+  .about-image img {
+    width: 200px;
+    height: 200px;
+  }
+  .about-text {
+    max-width: 90%;
+    flex: unset;        /* don’t stretch oddly */
+  }
+  /* Medium screens: ~2 per row */
+@media (max-width: 1000px) {
+  .project-card { flex: 1 1 45%; max-width: 100%; }
+}
+
+/* Small screens: 1 per row */
+@media (max-width: 600px) {
+  .project-card { flex: 1 1 90%; max-width: 90%; }
+}
+
+/* Responsive for small screens */
+@media (max-width: 600px) {
+  .projects-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .project-card {
+    max-width: 90%;
+  }
+}
+
+.section-title,
+.project-title {
+  font-size: 32px;       /* default for desktop */
+  font-weight: bold;
+  color: #222;
+  margin-bottom: 20px;
+  text-align: left;
+  border-bottom: 3px solid #0066ff;
+  display: inline-block;
+  padding-bottom: 8px;
+}
+
+/* Medium screens (tablets) */
+@media (max-width: 992px) {
+  .section-title,
+  .project-title {
+    font-size: 28px;
+  }
+}
+
+/* Small screens (phones) */
+@media (max-width: 576px) {
+  .section-title,
+  .project-title {
+    font-size: 24px;
+  }
+}
+}
+
